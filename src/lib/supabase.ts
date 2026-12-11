@@ -11,7 +11,7 @@ export function getSupabase(): SupabaseClient {
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!url || !key) {
     throw new Error(
-      "Missing SUPABASE_URL or SUPABASE_SECRET_KEY. Add them to .env.local (see .env.example)."
+      "Missing SUPABASE_URL or SUPABASE_SECRET_KEY. Add them to .env.local (see docs/DEPLOYMENT.md)."
     );
   }
 

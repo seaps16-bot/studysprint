@@ -22,7 +22,9 @@ Next.js (App Router, TypeScript) · Tailwind · Supabase Postgres · Vitest · V
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in your Supabase values
+# create .env.local with your Supabase values (gitignored — never commit it):
+#   SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+#   SUPABASE_SECRET_KEY=sb_secret_xxxxxxxxxxxxxxxxxxxx
 npm run dev                  # http://localhost:3000
 ```
 

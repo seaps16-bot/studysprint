@@ -19,11 +19,15 @@ else is in this repo.
 
 ## 2. Local environment
 
-```bash
-cp .env.example .env.local
-# edit .env.local with the two values above
-git status   # .env.local must NOT appear — .gitignore covers .env*
+Create a file named `.env.local` in the project root with the two values above:
+
 ```
+SUPABASE_URL=https://YOUR-PROJECT-REF.supabase.co
+SUPABASE_SECRET_KEY=sb_secret_xxxxxxxxxxxxxxxxxxxx
+```
+
+Then verify it's protected: `git status` must NOT list `.env.local`
+(`.gitignore` covers `.env*`).
 
 ## 3. GitHub (public repo)
 
