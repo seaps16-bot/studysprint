@@ -18,11 +18,16 @@ export default async function StudyPage({
   const queue = sortForStudy(await listCards(id));
 
   return (
-    <div>
+    <div className="space-y-6">
       <p>
-        <Link href={`/decks/${deck.id}`}>← {deck.name}</Link>
+        <Link
+          href={`/decks/${deck.id}`}
+          className="text-sm text-stone-500 hover:text-accent"
+        >
+          ← {deck.name}
+        </Link>
       </p>
-      <h1>Study: {deck.name}</h1>
+      <h1 className="text-2xl font-bold tracking-tight">Study: {deck.name}</h1>
       <StudySession deckId={deck.id} initialQueue={queue} />
     </div>
   );

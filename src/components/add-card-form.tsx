@@ -5,6 +5,9 @@ import { addCard, type FormState } from "@/app/actions";
 
 const initialState: FormState = { error: null };
 
+const fieldClass =
+  "w-full rounded-xl border border-stone-300 bg-paper px-3 py-2 text-base focus:border-accent focus:outline-none";
+
 export function AddCardForm({ deckId }: { deckId: string }) {
   const boundAddCard = addCard.bind(null, deckId);
   const [state, formAction, pending] = useActionState(
@@ -13,9 +16,11 @@ export function AddCardForm({ deckId }: { deckId: string }) {
   );
 
   return (
-    <form action={formAction}>
-      <div>
-        <label htmlFor="card-front">Front (question)</label>
+    <form action={formAction} className="space-y-4">
+      <div className="space-y-1">
+        <label htmlFor="card-front" className="block text-sm font-medium">
+          Front (question)
+        </label>
         <textarea
           id="card-front"
           name="front"
@@ -23,10 +28,13 @@ export function AddCardForm({ deckId }: { deckId: string }) {
           rows={2}
           placeholder="e.g. What is the capital of France?"
           required
+          className={fieldClass}
         />
       </div>
-      <div>
-        <label htmlFor="card-back">Back (answer)</label>
+      <div className="space-y-1">
+        <label htmlFor="card-back" className="block text-sm font-medium">
+          Back (answer)
+        </label>
         <textarea
           id="card-back"
           name="back"
@@ -34,12 +42,21 @@ export function AddCardForm({ deckId }: { deckId: string }) {
           rows={2}
           placeholder="e.g. Paris"
           required
+          className={fieldClass}
         />
       </div>
-      <button type="submit" disabled={pending}>
+      <button
+        type="submit"
+        disabled={pending}
+        className="rounded-xl bg-accent px-4 py-2 font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+      >
         {pending ? "Saving…" : "Save card"}
       </button>
-      {state.error && <p role="alert">{state.error}</p>}
+      {state.error && (
+        <p role="alert" className="text-sm text-red-600">
+          {state.error}
+        </p>
+      )}
     </form>
   );
 }

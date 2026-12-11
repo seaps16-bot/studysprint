@@ -17,32 +17,49 @@ export default async function DeckPage({
   const cards = await listCards(id);
 
   return (
-    <div>
+    <div className="space-y-8">
       <p>
-        <Link href="/">← All decks</Link>
+        <Link href="/" className="text-sm text-stone-500 hover:text-accent">
+          ← All decks
+        </Link>
       </p>
-      <h1>{deck.name}</h1>
 
-      {cards.length > 0 && (
-        <p>
-          <Link href={`/decks/${deck.id}/study`}>Study this deck →</Link>
-        </p>
-      )}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-3xl font-bold tracking-tight">{deck.name}</h1>
+        {cards.length > 0 && (
+          <Link
+            href={`/decks/${deck.id}/study`}
+            className="rounded-xl bg-accent px-4 py-2 font-semibold text-white transition hover:bg-indigo-700"
+          >
+            Study this deck →
+          </Link>
+        )}
+      </div>
 
-      <AddCardForm deckId={deck.id} />
+      <section className="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-stone-200">
+        <AddCardForm deckId={deck.id} />
+      </section>
 
-      <h2>Cards ({cards.length})</h2>
-      {cards.length === 0 ? (
-        <p>No cards yet. Add your first card above.</p>
-      ) : (
-        <ul>
-          {cards.map((card) => (
-            <li key={card.id}>
-              {card.front} <span>· box {card.box}</span>
-            </li>
-          ))}
-        </ul>
-      )}
+      <section className="space-y-3">
+        <h2 className="text-lg font-semibold">Cards ({cards.length})</h2>
+        {cards.length === 0 ? (
+          <p className="text-stone-500">No cards yet. Add your first card above.</p>
+        ) : (
+          <ul className="space-y-2">
+            {cards.map((card) => (
+              <li
+                key={card.id}
+                className="flex items-center justify-between gap-3 rounded-xl bg-white px-4 py-3 shadow-sm ring-1 ring-stone-200"
+              >
+                <span className="text-base">{card.front}</span>
+                <span className="shrink-0 rounded-full bg-indigo-100 px-2 py-0.5 text-xs font-semibold text-accent">
+                  B{card.box}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 }

@@ -14,11 +14,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body>
-        <header>
-          <Link href="/">StudySprint</Link>
+      <body className="min-h-screen">
+        <header className="border-b border-stone-200">
+          <div className="mx-auto max-w-2xl px-4 py-4">
+            <Link href="/" className="text-xl font-bold tracking-tight text-accent">
+              StudySprint
+            </Link>
+          </div>
         </header>
-        <main>{children}</main>
+        <main className="mx-auto max-w-2xl px-4 py-8">{children}</main>
       </body>
     </html>
   );
