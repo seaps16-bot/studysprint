@@ -3,7 +3,10 @@
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { answerCard, getStudyQueue } from "@/app/actions";
+import { applyAnswer } from "@/lib/leitner";
 import type { Card } from "@/lib/types";
+
+type LastResult = { correct: boolean; fromBox: number; toBox: number };
 
 export function StudySession({
   deckId,
@@ -15,6 +18,7 @@ export function StudySession({
   const [queue, setQueue] = useState<Card[]>(initialQueue);
   const [total, setTotal] = useState(initialQueue.length);
   const [revealed, setRevealed] = useState(false);
+  const [lastResult, setLastResult] = useState<LastResult | null>(null);
   const [pending, startTransition] = useTransition();
 
   const current = queue[0] ?? null;
@@ -24,6 +28,11 @@ export function StudySession({
     const card = current;
     startTransition(async () => {
       await answerCard(card.id, deckId, correct);
+      setLastResult({
+        correct,
+        fromBox: card.box,
+        toBox: applyAnswer(card.box, correct),
+      });
       setQueue((q) => q.slice(1));
       setRevealed(false);
     });
@@ -35,6 +44,7 @@ export function StudySession({
       setQueue(fresh);
       setTotal(fresh.length);
       setRevealed(false);
+      setLastResult(null);
     });
   }
 
@@ -55,8 +65,10 @@ export function StudySession({
     return (
       <div className="rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-stone-200">
         <p className="text-2xl font-bold">Session complete — nice work!</p>
-        <p className="mt-2 text-stone-500">
-          You answered {total} {total === 1 ? "card" : "cards"}.
+        <p className="mt-2 text-stone-600">
+          You answered {total} {total === 1 ? "card" : "cards"}. Cards you got
+          right moved up a box and will come back less often; anything you
+          missed is back in box 1 and will appear first next session.
         </p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button
@@ -78,12 +90,46 @@ export function StudySession({
   }
 
   const position = total - queue.length + 1;
+  const answered = position - 1;
 
   return (
-    <div className="space-y-6">
-      <p className="text-sm text-stone-500">
-        Card {position} of {total} · box {current.box}
-      </p>
+    <div className="space-y-5">
+      <div className="space-y-2">
+        <div className="flex items-center justify-between text-sm text-stone-500">
+          <span>
+            Card {position} of {total}
+          </span>
+          <span>box {current.box} of 5</span>
+        </div>
+        <div className="h-1.5 rounded-full bg-stone-200">
+          <div
+            className="h-1.5 rounded-full bg-accent transition-all"
+            style={{ width: `${(answered / total) * 100}%` }}
+          />
+        </div>
+        <p className="text-sm text-stone-500">
+          Read the question, say the answer, then flip the card.{" "}
+          <span className="font-medium text-green-700">Got it</span> moves the
+          card up a box;{" "}
+          <span className="font-medium text-red-700">Missed it</span> sends it
+          back to box 1.
+        </p>
+      </div>
+
+      {lastResult && (
+        <p
+          role="status"
+          className={`rounded-xl px-4 py-2 text-sm font-medium ${
+            lastResult.correct
+              ? "bg-green-50 text-green-700"
+              : "bg-red-50 text-red-700"
+          }`}
+        >
+          {lastResult.correct
+            ? `✓ Correct — that card moved from box ${lastResult.fromBox} to box ${lastResult.toBox}. It will come back less often.`
+            : `✗ Missed — that card went back to box 1. You will see it again soon.`}
+        </p>
+      )}
 
       <div className="flip-scene" aria-live="polite">
         <div className={`flip-inner relative min-h-64 ${revealed ? "flipped" : ""}`}>

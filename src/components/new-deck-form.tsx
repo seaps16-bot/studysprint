@@ -3,7 +3,7 @@
 import { useActionState } from "react";
 import { createDeck, type FormState } from "@/app/actions";
 
-const initialState: FormState = { error: null };
+const initialState: FormState = { error: null, success: null };
 
 export function NewDeckForm() {
   const [state, formAction, pending] = useActionState(createDeck, initialState);
@@ -34,6 +34,11 @@ export function NewDeckForm() {
       {state.error && (
         <p role="alert" className="text-sm text-red-600">
           {state.error}
+        </p>
+      )}
+      {state.success && (
+        <p role="status" className="text-sm font-medium text-green-700">
+          ✓ {state.success}
         </p>
       )}
     </form>
