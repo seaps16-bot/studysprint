@@ -23,6 +23,12 @@ export default async function DeckPage({
       </p>
       <h1>{deck.name}</h1>
 
+      {cards.length > 0 && (
+        <p>
+          <Link href={`/decks/${deck.id}/study`}>Study this deck →</Link>
+        </p>
+      )}
+
       <AddCardForm deckId={deck.id} />
 
       <h2>Cards ({cards.length})</h2>
